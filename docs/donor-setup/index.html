@@ -4,469 +4,362 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Set up your donor phone · PhoneBridge</title>
-<meta name="description" content="Start the PhoneBridge helper on your donor Android phone in a few minutes: with wireless debugging, root, or a USB cable. Step by step, with pictures.">
-<meta name="theme-color" content="#070b1d">
-<meta name="color-scheme" content="dark">
+<meta name="description" content="How to set up the donor phone for PhoneBridge: wireless, with a USB cable, or with root. Short steps with pictures.">
 <link rel="preload" href="space-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-/* Same look as the PhoneBridge website: night-blue ground, glass cards, Space Grotesk.
-   Layout: one reading column; each step is text beside a drawn phone screen (stacked on phones). */
+/* Help-article layout: one 760px reading column; each step is a numbered row with an optional drawn screen. */
 @font-face{font-family:"Space Grotesk";src:url(space-grotesk-var.woff2) format("woff2");font-weight:300 700;font-display:swap}
 :root{
-  color-scheme:dark;
-  --bg:#070b1d;--ink:#fff;--muted:#cfd6ee;--link:#9fd2ff;
-  --accent:#0A84FF;--accent-deep:#0B5BCB;--ok:#4fd88a;--warn:#ffd666;
-  --line:rgba(255,255,255,.15);--glass-top:rgba(255,255,255,.10);--glass-bot:rgba(255,255,255,.04);
-  /* the drawn phone screens: Android's own light Settings look */
-  --scr:#f3f5fb;--scr-card:#fff;--scr-ink:#16192a;--scr-sub:#5d6478;--scr-line:#e3e6ef;--scr-acc:#1a6fe0;
-  --font:"Space Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --sys:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color-scheme:light;
+  --bg:#ffffff;--soft:#f4f6fa;--ink:#141824;--muted:#5a6275;--line:#e3e7ef;
+  --accent:#0a6fe6;--accent-soft:#e8f1fd;--warn-bg:#fff7e6;--warn-line:#f3d48b;--warn-ink:#6b4a00;
+  --head:"Space Grotesk",system-ui,sans-serif;
+  --body:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  /* drawn screens: Android's light Settings */
+  --scr:#f3f5fb;--scr-card:#fff;--scr-ink:#16192a;--scr-sub:#5d6478;--scr-line:#e3e6ef;--scr-acc:#1a6fe0;--mark:#ff7a1a;
 }
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0e1118;--soft:#171b25;--ink:#eef1f7;--muted:#a3abbd;--line:#272d3a;--accent:#5aa9ff;--accent-soft:#16263d;--warn-bg:#2a2210;--warn-line:#5c4a1c;--warn-ink:#f3d48b}}
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-padding-top:16px}
-@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-body{margin:0;background:var(--bg) linear-gradient(170deg,#070b1d 0%,#0d1240 55%,#1b0f4d 100%) fixed;color:var(--ink);font:400 1.0625rem/1.6 var(--font);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-h1,h2,h3{margin:0;font-weight:700;text-wrap:balance;letter-spacing:-.02em}
-p,ul,ol{margin:0}
-a{color:var(--link);text-underline-offset:.2em}
-:focus-visible{outline:3px solid #9fd4ff;outline-offset:3px;border-radius:6px}
-.wrap{width:min(980px,100%);margin-inline:auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 var(--body);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--head);margin:0;letter-spacing:-.015em;text-wrap:balance}
+p,ol,ul{margin:0}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:760px;margin-inline:auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
 .muted{color:var(--muted)}
-b,strong{font-weight:600;color:#fff}
-.ui{font-weight:600;color:#fff;background:rgba(10,132,255,.18);border:1px solid rgba(124,192,255,.3);border-radius:7px;padding:0 6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+b{font-weight:600}
 
-/* top */
-header.top{padding-block:22px 8px}
-.logo{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:1.15rem;color:#fff;text-decoration:none}
-.logo svg{width:34px;height:34px}
-.hero{padding-block:28px 12px}
-.hero h1{font-size:clamp(2.1rem,1.4rem + 3.6vw,3.4rem);line-height:1.04;letter-spacing:-.035em}
-.hero p{margin-top:14px;max-width:40em;color:var(--muted);font-size:1.125rem}
-.need{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;padding:0;list-style:none}
-.need li{padding:7px 13px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.05);font-size:.9375rem;color:#e3e8f8}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:10px;min-height:60px;font:700 1.05rem var(--head)}
+header svg{width:28px;height:28px}
 
-/* sections */
-section{padding-block:34px}
-section>.wrap>h2{font-size:clamp(1.6rem,1.2rem + 1.8vw,2.2rem);line-height:1.1}
-.sub{margin-top:8px;color:var(--muted);max-width:42em}
-.glass{background:linear-gradient(180deg,var(--glass-top),var(--glass-bot));border:1px solid var(--line);border-radius:24px}
+.intro{padding-block:40px 8px}
+h1{font-size:clamp(2rem,1.5rem + 2.2vw,2.75rem);line-height:1.1}
+.intro>p{margin-top:12px;color:var(--muted);font-size:1.125rem}
+.intro>p b{color:var(--ink)}
 
-/* route picker */
-.routes{display:grid;gap:14px;margin-top:22px}
-@media (min-width:760px){.routes{grid-template-columns:repeat(3,1fr)}}
-.route{display:flex;flex-direction:column;gap:6px;padding:20px 22px;color:#fff;text-decoration:none;transition:background-color .15s,transform .15s}
-.route:hover{background:rgba(255,255,255,.12);transform:translateY(-2px)}
-.route .tag{align-self:flex-start;font-size:.8125rem;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--accent);color:#fff}
-.route .tag.alt{background:rgba(255,255,255,.14)}
-.route h3{font-size:1.25rem;margin-top:4px}
-.route p{color:var(--muted);font-size:.975rem}
-.route .go{margin-top:auto;padding-top:6px;color:var(--link);font-weight:600}
-.check{margin-top:16px;color:var(--muted);font-size:.975rem}
+.choose{margin-top:28px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.choose a{display:grid;grid-template-columns:auto 1fr auto;gap:2px 14px;align-items:center;padding:16px 18px;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--line)}
+.choose a:last-child{border-bottom:0}
+.choose a:hover{background:var(--soft)}
+.choose .n{grid-row:span 2;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:700 1rem var(--head);background:var(--accent-soft);color:var(--accent)}
+.choose strong{font-family:var(--head);font-size:1.125rem}
+.choose .d{grid-column:2;color:var(--muted);font-size:.95rem;line-height:1.4}
+.choose .go{grid-row:1 / span 2;grid-column:3;color:var(--accent);font-size:1.5rem}
+.badge{font:600 .75rem var(--body);color:var(--accent);background:var(--accent-soft);padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:2px}
+.note{margin-top:14px;font-size:.95rem;color:var(--muted)}
 
-/* steps */
-.steps{display:grid;gap:18px;margin-top:22px;padding:0;list-style:none;counter-reset:s}
-.step{display:grid;gap:20px;padding:22px;align-items:start}
-.step .txt{min-width:0}
-.step .txt::before{counter-increment:s;content:"Step " counter(s);display:block;font-size:.8125rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--link);margin-bottom:6px}
-.step h3{font-size:1.3rem;line-height:1.2}
-.step p,.step li{color:var(--muted)}
-.step p{margin-top:8px}
-.step ol,.step ul{margin-top:8px;padding-left:1.2em;display:grid;gap:4px}
-@media (min-width:760px){.step{grid-template-columns:1fr 250px}.step.noshot{grid-template-columns:1fr}}
-.tip{margin-top:12px;padding:10px 14px;border-radius:14px;border:1px solid rgba(255,214,102,.45);background:rgba(255,214,102,.08);color:#ffeab0;font-size:.95rem}
-.tip b{color:#ffe29a}
+section{padding-block:44px 8px}
+h2{font-size:1.6rem;line-height:1.2}
+h2 small{display:block;font:500 .95rem/1.4 var(--body);color:var(--muted);margin-top:6px;letter-spacing:0}
+.steps{list-style:none;padding:0;margin-top:22px;counter-reset:s}
+.step{display:grid;grid-template-columns:34px 1fr;column-gap:16px;padding-bottom:28px;position:relative}
+.step::before{counter-increment:s;content:counter(s);width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#fff;font:700 1rem var(--head)}
+.step:not(:last-child)::after{content:"";position:absolute;left:16px;top:40px;bottom:6px;width:2px;background:var(--line)}
+.step>div{min-width:0}
+.step h3{font-size:1.15rem;line-height:1.3;padding-top:4px}
+.step h3+p{margin-top:4px}
+.step p{color:var(--muted)}
+.step p+p{margin-top:6px}
+.step p+h3{margin-top:14px}
+.step b{color:var(--ink)}
+.row2{display:grid;gap:16px;align-items:start}
+@media (min-width:700px){.row2{grid-template-columns:1fr 210px}}
+.warn{margin-top:10px;padding:10px 14px;border-radius:10px;background:var(--warn-bg);border:1px solid var(--warn-line);color:var(--warn-ink)!important;font-size:.95rem}
+.after{margin-top:-8px;padding:12px 16px;border-radius:10px;background:var(--soft);color:var(--muted);font-size:.95rem}
 
-/* brand table */
-.tbl{overflow-x:auto;margin-top:18px;border-radius:18px;border:1px solid var(--line)}
-table{border-collapse:collapse;width:100%;min-width:560px;font-size:.975rem}
-th,td{text-align:left;vertical-align:top;padding:12px 16px;border-bottom:1px solid var(--line)}
-tr:last-child td{border-bottom:0}
-th{font-size:.8125rem;letter-spacing:.06em;text-transform:uppercase;color:var(--link);background:rgba(255,255,255,.04)}
-td:first-child{font-weight:600;white-space:nowrap}
-td{color:var(--muted)}
-@media (max-width:639px){table{min-width:0}thead{display:none}tr,td{display:block}tr{padding:12px 16px;border-bottom:1px solid var(--line)}tr:last-child{border-bottom:0}td{padding:2px 0;border:0}td:first-child{color:#fff;margin-bottom:2px}td:nth-child(2)::before{content:"Tap 7 times: ";color:var(--link)}td:nth-child(3)::before{content:"Then: ";color:var(--link)}}
-.one .step .txt::before{content:none}
+details{border:1px solid var(--line);border-radius:12px;margin-top:10px}
+summary{cursor:pointer;padding:14px 18px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--accent);font-size:1.3rem;line-height:1}
+details[open] summary::after{content:"−"}
+details>div{padding:0 18px 16px;color:var(--muted)}
+details b{color:var(--ink)}
+details table{width:100%;border-collapse:collapse;font-size:.95rem}
+details td{padding:8px 0;border-top:1px solid var(--line);vertical-align:top}
+details td:first-child{font-weight:600;color:var(--ink);padding-right:14px;white-space:nowrap}
+@media (max-width:560px){details tr,details td{display:block}details td:first-child{padding-bottom:0}details td+td{border-top:0;padding-top:2px}}
 
-/* fixes + faq */
-.fixes{display:grid;gap:14px;margin-top:20px}
-@media (min-width:760px){.fixes{grid-template-columns:repeat(3,1fr)}}
-.fix{padding:20px 22px}
-.fix h3{font-size:1.15rem}
-.fix p{margin-top:8px;color:var(--muted);font-size:.975rem}
-.faq{display:grid;gap:10px;margin-top:20px}
-.faq details{border-radius:18px;background:linear-gradient(180deg,var(--glass-top),var(--glass-bot));border:1px solid var(--line)}
-.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:56px;padding:12px 20px;font-weight:600;font-size:1.05rem}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"";flex:none;width:10px;height:10px;border-right:2.5px solid var(--link);border-bottom:2.5px solid var(--link);transform:rotate(45deg) translate(-2px,-2px)}
-.faq details[open] summary::after{transform:rotate(-135deg) translate(-2px,-2px)}
-.faq details>div{padding:0 20px 18px;color:var(--muted);max-width:46em}
-.faq details>div p+p{margin-top:8px}
-.help{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:22px;margin-top:8px}
-.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;color:#fff;text-decoration:none;background:linear-gradient(180deg,var(--accent),var(--accent-deep))}
-.btn:hover{color:#fff}
-footer{padding-block:30px 40px;color:var(--muted);font-size:.9rem}
+.end{margin-block:48px 24px;padding:22px;border-radius:14px;background:var(--soft)}
+.end h2{font-size:1.3rem}
+.end p{margin-top:6px;color:var(--muted)}
+.end b{color:var(--ink)}
+.btn{display:inline-block;margin-top:14px;padding:11px 20px;border-radius:999px;background:var(--accent);color:#fff;font-weight:600;text-decoration:none}
+footer{padding-block:20px 40px;font-size:.875rem;color:var(--muted)}
 
 /* ---------- drawn phone screens ---------- */
-.shot{margin:0;justify-self:center;width:min(100%,250px)}
-.shot figcaption{margin-top:8px;text-align:center;font-size:.875rem;color:var(--muted)}
-.phone{position:relative;aspect-ratio:9/16.5;max-width:100%;border-radius:32px;border:7px solid #05070f;background:var(--scr);box-shadow:0 0 0 1px rgba(255,255,255,.14),0 24px 50px -20px rgba(0,0,0,.7);overflow:hidden;font:400 11.5px/1.35 var(--sys);color:var(--scr-ink)}
-.sb{display:flex;justify-content:space-between;padding:7px 14px 3px;font-size:10px;font-weight:600;color:var(--scr-ink)}
-.sb i{width:7px;height:7px;border-radius:50%;background:#05070f;margin-top:2px}
-.ttl{padding:10px 14px 8px;font-size:19px;font-weight:600;letter-spacing:-.01em}
-.back{padding:6px 14px 0;font-size:15px;color:var(--scr-sub)}
-.grp{margin:4px 10px 8px;background:var(--scr-card);border-radius:16px;overflow:hidden}
-.row{display:flex;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid var(--scr-line);position:relative}
-.row:last-child{border-bottom:0}
-.row .l{flex:1;min-width:0}
-.row .s{display:block;color:var(--scr-sub);font-size:10px;margin-top:1px}
-.row .v{color:var(--scr-sub);font-size:10.5px}
-.sw{flex:none;width:28px;height:16px;border-radius:999px;background:#c6cad6;position:relative}
-.sw::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:#fff}
-.sw.on{background:var(--scr-acc)}
-.sw.on::after{left:14px}
-.hi{outline:2.5px solid #ff7a1a;outline-offset:-3px;border-radius:12px;background:#fff4ea}
-.tap{position:absolute;right:10px;top:50%;translate:0 -50%;font-size:9.5px;font-weight:700;color:#fff;background:#ff7a1a;padding:2px 7px;border-radius:999px}
-@media (prefers-reduced-motion:no-preference){.hi::after{content:"";position:absolute;inset:-3px;border-radius:12px;border:2px solid #ff7a1a;animation:ping 1.8s ease-out infinite}}
-@keyframes ping{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(1.06)}}
-.toast{position:absolute;left:50%;bottom:26px;translate:-50% 0;white-space:nowrap;padding:7px 13px;border-radius:999px;background:#2b2f3e;color:#fff;font-size:10.5px}
-.dim{position:absolute;inset:0;background:rgba(10,12,24,.5)}
-.dlg{position:absolute;left:12px;right:12px;top:30%;background:var(--scr-card);border-radius:20px;padding:16px 16px 12px;box-shadow:0 12px 30px rgba(0,0,0,.3)}
-.dlg h4{margin:0 0 8px;font-size:14px;font-weight:600}
-.dlg p{color:var(--scr-sub);font-size:10.5px}
-.code{margin:10px 0 6px;font-size:26px;font-weight:600;letter-spacing:.12em;text-align:center;color:var(--scr-ink)}
-.acts{display:flex;justify-content:flex-end;gap:16px;margin-top:12px;font-weight:600;color:var(--scr-acc);font-size:11.5px}
-.acts .pri{background:var(--scr-acc);color:#fff;padding:5px 12px;border-radius:999px}
-.cb{display:flex;align-items:center;gap:7px;margin-top:10px;font-size:10.5px}
-.cb i{flex:none;width:13px;height:13px;border-radius:3px;background:var(--scr-acc);position:relative}
-.cb i::after{content:"";position:absolute;left:4px;top:1px;width:3px;height:7px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
-.shade{position:absolute;left:0;right:0;top:0;background:#e9ecf5;padding:10px 10px 12px;border-radius:0 0 22px 22px;box-shadow:0 10px 24px rgba(0,0,0,.25)}
-.note{background:#fff;border-radius:16px;padding:10px 12px}
-.note .app{font-size:9.5px;color:var(--scr-sub);display:flex;gap:5px;align-items:center}
-.note .app i{width:11px;height:11px;border-radius:3px;background:linear-gradient(135deg,#4DB0FF,#0A6FE6)}
-.note b{display:block;color:var(--scr-ink);font-size:11.5px;margin-top:4px}
-.note p{color:var(--scr-sub);font-size:10px;margin-top:2px}
-.reply{display:flex;align-items:center;gap:6px;margin-top:8px;border:1.5px solid #ff7a1a;border-radius:999px;padding:5px 6px 5px 11px;font-size:11px}
+.shot{width:min(100%,210px);margin:0 auto}
+.phone{position:relative;aspect-ratio:9/13;border-radius:26px;border:6px solid #11131b;background:var(--scr);overflow:hidden;font:400 10.5px/1.35 var(--body);color:var(--scr-ink);box-shadow:0 10px 30px -12px rgba(0,0,0,.35)}
+.sb{display:flex;justify-content:space-between;padding:6px 12px 2px;font-size:9px;font-weight:600}
+.sb i{width:6px;height:6px;border-radius:50%;background:#11131b;margin-top:2px}
+.ttl{padding:12px 12px 6px;font-size:16px;font-weight:600}
+.grp{margin:4px 8px 6px;background:var(--scr-card);border-radius:14px;overflow:hidden}
+.r{display:flex;align-items:center;gap:8px;padding:9px 10px;border-bottom:1px solid var(--scr-line);position:relative}
+.r:last-child{border-bottom:0}
+.r .l{flex:1;min-width:0}
+.r .s{display:block;color:var(--scr-sub);font-size:9px}
+.sw{flex:none;width:26px;height:15px;border-radius:999px;background:#c6cad6;position:relative}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:11px;height:11px;border-radius:50%;background:#fff}
+.sw.on{background:var(--scr-acc)}.sw.on::after{left:13px}
+.hi{outline:2.5px solid var(--mark);outline-offset:-2px;border-radius:10px;background:#fff4ea}
+.tag{position:absolute;right:8px;top:50%;translate:0 -50%;font-size:8.5px;font-weight:700;color:#fff;background:var(--mark);padding:2px 6px;border-radius:999px}
+.toast{position:absolute;left:50%;bottom:18px;translate:-50% 0;white-space:nowrap;padding:6px 11px;border-radius:999px;background:#2b2f3e;color:#fff;font-size:9.5px}
+.dim{position:absolute;inset:0;background:rgba(10,12,24,.45)}
+.dlg{position:absolute;left:10px;right:10px;top:28%;background:var(--scr-card);border-radius:18px;padding:14px 14px 10px}
+.dlg h4{margin:0 0 6px;font-size:12.5px;font-weight:600}
+.dlg p{color:var(--scr-sub);font-size:9.5px}
+.code{margin:8px 0 4px;font-size:22px;font-weight:600;letter-spacing:.12em;text-align:center}
+.acts{display:flex;justify-content:flex-end;gap:14px;margin-top:10px;font-weight:600;color:var(--scr-acc);font-size:10.5px}
+.acts .pri{background:var(--scr-acc);color:#fff;padding:4px 11px;border-radius:999px}
+.cb{display:flex;align-items:center;gap:6px;margin-top:8px;padding:5px;font-size:9.5px}
+.cb i{flex:none;width:12px;height:12px;border-radius:3px;background:var(--scr-acc);position:relative}
+.cb i::after{content:"";position:absolute;left:4px;top:1px;width:3px;height:6px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.shade{position:absolute;left:0;right:0;top:0;background:#e9ecf5;padding:9px 8px 10px;border-radius:0 0 20px 20px}
+.nt{background:#fff;border-radius:14px;padding:9px 10px}
+.nt .app{font-size:8.5px;color:var(--scr-sub);display:flex;gap:5px;align-items:center}
+.nt .app i{width:10px;height:10px;border-radius:3px;background:linear-gradient(135deg,#4DB0FF,#0A6FE6)}
+.nt b{display:block;font-size:10.5px;margin-top:3px}
+.reply{display:flex;align-items:center;gap:6px;margin-top:7px;border:1.5px solid var(--mark);border-radius:999px;padding:4px 5px 4px 10px;font-size:10px}
 .reply span{flex:1;letter-spacing:.1em;font-weight:600}
-.reply i{width:20px;height:20px;border-radius:50%;background:var(--scr-acc);position:relative}
-.reply i::after{content:"";position:absolute;left:6px;top:6px;border-left:8px solid #fff;border-top:4px solid transparent;border-bottom:4px solid transparent}
-.kb{position:absolute;left:0;right:0;bottom:0;height:34%;background:#d7dbe6;display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:8px}
-.kb span{background:#fff;border-radius:7px;display:grid;place-items:center;font-size:13px;font-weight:600}
-.pb{padding:10px 14px}
-.pb .h{font-size:18px;font-weight:600}
-.pb .t{color:var(--scr-sub);font-size:10.5px;margin-top:5px}
-.stat{display:flex;gap:8px;align-items:center}
-.dot{flex:none;width:16px;height:16px;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:700;color:#fff;background:#e5484d}
-.dot.ok{background:#22a85a}
-.big{margin:8px 10px 0;padding:10px;border-radius:999px;text-align:center;font-weight:600;font-size:11.5px;background:var(--scr-card);color:var(--scr-acc);position:relative}
-.big.fill{background:var(--scr-acc);color:#fff}
-.small{margin:6px 14px 0;color:var(--scr-sub);font-size:10px}
-.cable{position:absolute;left:50%;bottom:-7px;width:16px;height:40px;translate:-50% 0;background:#2a2f40;border-radius:4px 4px 0 0}
+.reply i{width:18px;height:18px;border-radius:50%;background:var(--scr-acc);position:relative}
+.reply i::after{content:"";position:absolute;left:6px;top:5px;border-left:7px solid #fff;border-top:4px solid transparent;border-bottom:4px solid transparent}
+.kb{position:absolute;left:0;right:0;bottom:0;height:32%;background:#d7dbe6;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:7px}
+.kb span{background:#fff;border-radius:6px;display:grid;place-items:center;font-size:12px;font-weight:600}
+.pb{padding:12px 12px 4px;font-size:15px;font-weight:600}
+.dot{flex:none;width:15px;height:15px;border-radius:50%;display:grid;place-items:center;font-size:9px;font-weight:700;color:#fff;background:#22a85a}
+.big{margin:8px 8px 0;padding:9px;border-radius:999px;text-align:center;font-weight:600;font-size:10.5px;background:var(--scr-acc);color:#fff}
+.big.hi{outline-offset:2px;border-radius:999px;background:var(--scr-acc)}
+.lbl{margin:6px 12px 0;color:var(--scr-sub);font-size:9px}
+.plug{position:absolute;left:50%;bottom:-6px;width:14px;height:34px;translate:-50% 0;background:#2a2f40;border-radius:4px 4px 0 0}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap">
-  <a class="logo" href="#top" aria-label="PhoneBridge">
-    <svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4DB0FF"/><stop offset="1" stop-color="#0A6FE6"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#lg)"/><path transform="translate(8 8)" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" fill="#fff"/></svg>
-    <span>PhoneBridge</span>
-  </a>
+<header><div class="wrap">
+  <svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4DB0FF"/><stop offset="1" stop-color="#0A6FE6"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#lg)"/><path transform="translate(8 8)" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" fill="#fff"/></svg>
+  PhoneBridge Help
 </div></header>
 
-<main id="top">
-<div class="hero"><div class="wrap">
+<main class="wrap">
+<div class="intro">
   <h1>Set up your donor phone</h1>
-  <p>The donor is the Android phone that holds your SIM cards. For call sound and texts to work, PhoneBridge needs to start a small helper on it, called the <b>PhoneBridge shell</b>. You do this once. It takes about 5 minutes.</p>
-  <ul class="need">
-    <li>The donor phone, charged</li>
-    <li>PhoneBridge installed on it, signed in, set up as <b>Donor</b></li>
-    <li>Wi-Fi (for way A)</li>
-  </ul>
-</div></div>
+  <p>The donor is the Android phone with your SIM cards. It needs a one-time setup so calls have sound and texts come through. First install PhoneBridge on it, sign in and choose <b>Donor</b>. Then pick one way:</p>
 
-<section id="pick"><div class="wrap">
-  <h2>Pick your way</h2>
-  <p class="sub">Choose by the donor's Android version. To check it: <b>Settings → About phone → Android version</b>.</p>
-  <div class="routes">
-    <a class="route glass" href="#wireless"><span class="tag">Most phones</span><h3>A. Android 11 or newer</h3><p>Uses the phone's own wireless debugging and a 6-digit code. No cable, no computer.</p><span class="go">Go to way A</span></a>
-    <a class="route glass" href="#root"><span class="tag alt">Rooted phones</span><h3>B. Rooted with Magisk</h3><p>Android 7 or newer. One tap and one Allow. Skip this if you don't know what root is.</p><span class="go">Go to way B</span></a>
-    <a class="route glass" href="#usb"><span class="tag alt">Older phones</span><h3>C. Android 7 to 10</h3><p>A USB cable to your other Android phone running PhoneBridge. Also works on newer phones.</p><span class="go">Go to way C</span></a>
-  </div>
-  <p class="check">Your other phone is an iPhone and the donor runs Android 10 or older? Way C needs an Android phone for a minute, because iPhones can't do it. Borrow one with PhoneBridge on it.</p>
-</div></section>
+  <nav class="choose" aria-label="Choose a way">
+    <a href="#wireless"><span class="n">1</span><strong>Wireless <span class="badge">Recommended</span></strong><span class="d">Android 11 or newer. Needs Wi-Fi.</span><span class="go" aria-hidden="true">›</span></a>
+    <a href="#cable"><span class="n">2</span><strong>USB cable</strong><span class="d">Android 11 or newer. Needs a cable and your other phone (Android).</span><span class="go" aria-hidden="true">›</span></a>
+    <a href="#root"><span class="n">3</span><strong>Root</strong><span class="d">Android 7 or newer. Only for rooted phones.</span><span class="go" aria-hidden="true">›</span></a>
+  </nav>
+  <p class="note">Android 10 or older without root can't be a donor. To see your version: Settings → About phone → Android version.</p>
+</div>
 
-<section id="devopts"><div class="wrap">
-  <h2>First: turn on Developer options</h2>
-  <p class="sub">Ways A and C need this hidden Settings page. Find the number below for your brand and tap it 7 times. Enter your screen lock if asked. You'll see "You are now a developer!"</p>
-  <ol class="steps one">
-    <li class="step glass">
-      <div class="txt">
-        <h3>Tap the build number 7 times</h3>
-        <p>Open <b>Settings → About phone</b>, then tap <span class="ui">Build number</span> quickly, 7 times. The name and place differ by brand:</p>
+<section id="devopts">
+  <h2>Before you start: turn on Developer options<small>Needed for ways 1 and 2. Skip this for root.</small></h2>
+  <ol class="steps">
+    <li class="step"><div class="row2">
+      <div>
+        <h3>Tap Build number 7 times</h3>
+        <p>Open <b>Settings → About phone</b> and tap <b>Build number</b> 7 times. Enter your screen lock if asked.</p>
+        <p>You'll see <b>"You are now a developer!"</b></p>
+        <details>
+          <summary>Can't find Build number?</summary>
+          <div><table>
+            <tr><td>Samsung</td><td>About phone → Software information → Build number</td></tr>
+            <tr><td>Xiaomi, Redmi, POCO</td><td>About phone → OS version</td></tr>
+            <tr><td>OPPO, Realme, OnePlus</td><td>About device → Version → Build number</td></tr>
+            <tr><td>Vivo, iQOO</td><td>System management → About phone → Software version</td></tr>
+            <tr><td>Others</td><td>Search "Build number" in Settings</td></tr>
+          </table></div>
+        </details>
       </div>
-      <figure class="shot" aria-label="Drawing: About phone screen with Build number highlighted">
+      <figure class="shot" aria-label="Drawing: About phone, Build number marked">
         <div class="phone">
           <div class="sb"><span>9:41</span><i></i><span>100%</span></div>
-          <div class="back">←</div><div class="ttl">About phone</div>
+          <div class="ttl">About phone</div>
           <div class="grp">
-            <div class="row"><span class="l">Device name<span class="s">My donor</span></span></div>
-            <div class="row"><span class="l">Android version<span class="s">14</span></span></div>
-            <div class="row"><span class="l">Model<span class="s">Phone</span></span></div>
-            <div class="row hi"><span class="l">Build number<span class="s">UP1A.231005.007</span></span><span class="tap">TAP 7×</span></div>
+            <div class="r"><span class="l">Device name<span class="s">My phone</span></span></div>
+            <div class="r"><span class="l">Android version<span class="s">14</span></span></div>
+            <div class="r hi"><span class="l">Build number<span class="s">UP1A.231005</span></span><span class="tag">7×</span></div>
           </div>
           <div class="toast">You are now a developer!</div>
         </div>
-        <figcaption>Tap "Build number" 7 times</figcaption>
       </figure>
-    </li>
+    </div></li>
+    <li class="step"><div>
+      <h3>Find Developer options</h3>
+      <p>It's now in <b>Settings → System</b>. On Xiaomi, OPPO, Realme and OnePlus: <b>Settings → Additional settings</b>. On Samsung: the bottom of Settings.</p>
+    </div></li>
   </ol>
-  <div class="tbl"><table>
-    <thead><tr><th>Brand</th><th>Tap 7 times</th><th>Then Developer options is in</th></tr></thead>
-    <tbody>
-      <tr><td>Samsung</td><td>Settings → About phone → Software information → <b>Build number</b></td><td>Settings, at the very bottom</td></tr>
-      <tr><td>Xiaomi, Redmi, POCO</td><td>Settings → About phone → <b>OS version</b> (or MIUI version)</td><td>Settings → Additional settings</td></tr>
-      <tr><td>OPPO, Realme, OnePlus</td><td>Settings → About device → Version → <b>Build number</b></td><td>Settings → Additional settings (or System settings)</td></tr>
-      <tr><td>Vivo, iQOO</td><td>Settings → System management → About phone → <b>Software version</b></td><td>Settings → System management</td></tr>
-      <tr><td>Tecno, Infinix, itel</td><td>Settings → My phone (or About phone) → <b>Build number</b></td><td>Settings → System</td></tr>
-      <tr><td>Pixel, Motorola, Nokia, others</td><td>Settings → About phone → <b>Build number</b></td><td>Settings → System</td></tr>
-    </tbody>
-  </table></div>
-  <p class="check">Can't find it? Search for "Developer options" in the search bar at the top of Settings.</p>
-</div></section>
+</section>
 
-<section id="wireless"><div class="wrap">
-  <h2>A. Android 11 or newer: wireless debugging</h2>
-  <p class="sub">Everything happens on the donor phone. It must be on Wi-Fi: your home Wi-Fi, or your other phone's hotspot.</p>
+<section id="wireless">
+  <h2>Way 1: Wireless<small>Android 11 or newer. Do everything on the donor.</small></h2>
   <ol class="steps">
-    <li class="step glass">
-      <div class="txt">
-        <h3>Turn on wireless debugging</h3>
-        <p>In <b>Developer options</b>, turn on <span class="ui">Wireless debugging</span>. If it asks "Allow wireless debugging on this network?", tap <span class="ui">Allow</span>.</p>
-        <p>Then tap the words <b>Wireless debugging</b> (not the switch) to open its page.</p>
+    <li class="step"><div class="row2">
+      <div>
+        <h3>Connect to Wi-Fi</h3>
+        <p>Your home Wi-Fi, or your other phone's hotspot.</p>
+        <h3>Turn on Wireless debugging</h3>
+        <p>In <b>Developer options</b>, switch on <b>Wireless debugging</b>. Tap <b>Allow</b> if asked.</p>
       </div>
-      <figure class="shot" aria-label="Drawing: Developer options with the Wireless debugging switch">
+      <figure class="shot" aria-label="Drawing: Developer options, Wireless debugging switched on">
         <div class="phone">
           <div class="sb"><span>9:41</span><i></i><span>100%</span></div>
-          <div class="back">←</div><div class="ttl">Developer options</div>
+          <div class="ttl">Developer options</div>
+          <div class="lbl">DEBUGGING</div>
           <div class="grp">
-            <div class="row"><span class="l">Use developer options</span><span class="sw on"></span></div>
-          </div>
-          <div class="small">DEBUGGING</div>
-          <div class="grp">
-            <div class="row"><span class="l">USB debugging<span class="s">Debug mode when USB is connected</span></span><span class="sw"></span></div>
-            <div class="row hi"><span class="l">Wireless debugging<span class="s">Debug mode when Wi-Fi is connected</span></span><span class="sw on"></span></div>
-            <div class="row"><span class="l">Revoke USB debugging authorisations</span></div>
+            <div class="r"><span class="l">USB debugging</span><span class="sw"></span></div>
+            <div class="r hi"><span class="l">Wireless debugging</span><span class="sw on"></span></div>
           </div>
         </div>
-        <figcaption>Switch on, then tap the words</figcaption>
       </figure>
-    </li>
-    <li class="step glass">
-      <div class="txt">
+    </div></li>
+    <li class="step"><div class="row2">
+      <div>
         <h3>Tap Start in PhoneBridge</h3>
-        <p>Open <b>PhoneBridge</b> on the donor. In the setup guide's <b>PhoneBridge shell</b> step (or in Settings), tap <span class="ui">Start PhoneBridge shell</span>.</p>
-        <p>A notification appears: <b>Enter the pairing code</b>. Leave it there for now.</p>
-        <div class="tip"><b>Allow notifications</b> for PhoneBridge if asked. You type the code into this notification.</div>
+        <p>Open PhoneBridge and tap <b>Start PhoneBridge shell</b>. A notification appears: <b>Enter the pairing code</b>.</p>
       </div>
-      <figure class="shot" aria-label="Drawing: PhoneBridge shell step with the Start button">
+      <figure class="shot" aria-label="Drawing: PhoneBridge, Start PhoneBridge shell button marked">
         <div class="phone">
           <div class="sb"><span>9:41</span><i></i><span>100%</span></div>
-          <div class="pb"><div class="h">PhoneBridge shell</div><div class="t">Call audio, texts and some permissions need a small helper that runs with shell rights.</div></div>
-          <div class="grp"><div class="row stat"><span class="dot">!</span><span class="l">Shell running<span class="s">Not yet</span></span></div></div>
-          <div class="grp"><div class="row stat"><span class="dot ok">✓</span><span class="l">Wireless debugging on</span></div></div>
-          <div class="big fill hi">Start PhoneBridge shell</div>
+          <div class="pb">PhoneBridge shell</div>
+          <div class="grp"><div class="r"><span class="dot">✓</span><span class="l">Wireless debugging on</span></div></div>
+          <div class="big hi">Start PhoneBridge shell</div>
         </div>
-        <figcaption>Tap "Start PhoneBridge shell"</figcaption>
       </figure>
-    </li>
-    <li class="step glass">
-      <div class="txt">
-        <h3>Show the pairing code</h3>
-        <p>Go back to <b>Settings → Developer options → Wireless debugging</b> and tap <span class="ui">Pair device with pairing code</span>.</p>
-        <p>A box with a 6-digit code appears.</p>
-        <div class="tip"><b>Keep this box open.</b> Don't press Home, switch apps or use split screen: the code stops working when the box closes.</div>
+    </div></li>
+    <li class="step"><div class="row2">
+      <div>
+        <h3>Get the pairing code</h3>
+        <p>Go to <b>Developer options → Wireless debugging</b> and tap <b>Pair device with pairing code</b>. A 6-digit code appears.</p>
+        <p class="warn">Keep this box open. Don't switch apps.</p>
       </div>
-      <figure class="shot" aria-label="Drawing: the pairing code box over the Wireless debugging page">
+      <figure class="shot" aria-label="Drawing: the pairing code box">
         <div class="phone">
           <div class="sb"><span>9:41</span><i></i><span>100%</span></div>
-          <div class="back">←</div><div class="ttl">Wireless debugging</div>
-          <div class="grp">
-            <div class="row"><span class="l">Use wireless debugging</span><span class="sw on"></span></div>
-            <div class="row"><span class="l">Pair device with QR code</span></div>
-            <div class="row"><span class="l">Pair device with pairing code</span></div>
-          </div>
+          <div class="ttl">Wireless debugging</div>
+          <div class="grp"><div class="r"><span class="l">Pair device with pairing code</span></div></div>
           <div class="dim"></div>
-          <div class="dlg">
-            <h4>Pair with device</h4>
-            <p>Wi-Fi pairing code</p>
-            <div class="code">482 913</div>
-            <p>IP address &amp; port<br>192.168.1.23:37415</p>
-            <div class="acts"><span>Cancel</span></div>
-          </div>
+          <div class="dlg"><h4>Pair with device</h4><p>Wi-Fi pairing code</p><div class="code">482 913</div><div class="acts"><span>Cancel</span></div></div>
         </div>
-        <figcaption>Your code will be different</figcaption>
       </figure>
-    </li>
-    <li class="step glass">
-      <div class="txt">
-        <h3>Type the code into the notification</h3>
-        <ol>
-          <li><b>Swipe down</b> from the top of the screen. The code box stays open behind.</li>
-          <li>On <b>Enter the pairing code</b>, tap <span class="ui">Reply</span> (or the arrow to expand it).</li>
-          <li>Type the 6 digits and tap send.</li>
-        </ol>
-        <p>Within a few seconds PhoneBridge shows <b>PhoneBridge shell running</b>. Done. Leave wireless debugging on.</p>
+    </div></li>
+    <li class="step"><div class="row2">
+      <div>
+        <h3>Type the code in the notification</h3>
+        <p><b>Swipe down</b> from the top, tap <b>Reply</b> on the PhoneBridge notification, type the code and send.</p>
+        <p>PhoneBridge shows <b>PhoneBridge shell running</b>. You're done.</p>
       </div>
-      <figure class="shot" aria-label="Drawing: notification shade with the pairing code typed into the reply field">
+      <figure class="shot" aria-label="Drawing: the code typed into the notification">
         <div class="phone">
           <div class="sb"><span>9:41</span><i></i><span>100%</span></div>
           <div class="dim"></div>
-          <div class="shade">
-            <div class="note">
-              <div class="app"><i></i>PhoneBridge · now</div>
-              <b>Enter the pairing code</b>
-              <p>Settings → Wireless debugging → Pair device with pairing code, then type the 6-digit code here.</p>
-              <div class="reply"><span>482913</span><i></i></div>
-            </div>
-          </div>
+          <div class="shade"><div class="nt">
+            <div class="app"><i></i>PhoneBridge</div>
+            <b>Enter the pairing code</b>
+            <div class="reply"><span>482913</span><i></i></div>
+          </div></div>
           <div class="kb"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></div>
         </div>
-        <figcaption>Swipe down, reply with the code</figcaption>
       </figure>
-    </li>
+    </div></li>
   </ol>
-  <p class="check"><b>After a restart</b>, PhoneBridge turns wireless debugging back on and starts the shell by itself, as long as the donor is on Wi-Fi. If it can't, it shows a notification; tap it and repeat from step 2.</p>
-</div></section>
+  <p class="after">After a restart, it starts again by itself while the donor is on Wi-Fi.</p>
+</section>
 
-<section id="root"><div class="wrap">
-  <h2>B. Rooted phone (Magisk)</h2>
-  <p class="sub">For phones rooted with Magisk or similar, Android 7 or newer. No Developer options needed.</p>
-  <ol class="steps one">
-    <li class="step glass">
-      <div class="txt">
-        <h3>Tap Start with root, then Allow</h3>
-        <p>In PhoneBridge's <b>PhoneBridge shell</b> step (or Settings), tap <span class="ui">Start with root</span>.</p>
-        <p>Your root app asks whether PhoneBridge may use root. Tap <span class="ui">Grant</span> or <span class="ui">Allow</span>, and choose <b>Forever</b> if it offers a choice.</p>
-        <p>It restarts by itself after every restart of the phone.</p>
-      </div>
-      <figure class="shot" aria-label="Drawing: a root permission request for PhoneBridge">
-        <div class="phone">
-          <div class="sb"><span>9:41</span><i></i><span>100%</span></div>
-          <div class="pb"><div class="h">PhoneBridge shell</div><div class="t">This Android has no wireless debugging, so the shell needs root (Magisk).</div></div>
-          <div class="big fill">Start with root</div>
-          <div class="dim"></div>
-          <div class="dlg">
-            <h4>Superuser request</h4>
-            <p>PhoneBridge wants full access to your device.</p>
-            <p style="margin-top:8px">Remember: Forever ▾</p>
-            <div class="acts"><span>Deny</span><span class="pri">Grant</span></div>
-          </div>
-        </div>
-        <figcaption>Grant, Forever</figcaption>
-      </figure>
-    </li>
-  </ol>
-</div></section>
-
-<section id="usb"><div class="wrap">
-  <h2>C. Android 7 to 10: a USB cable</h2>
-  <p class="sub">Your other phone starts the shell on the donor through a cable. That other phone must be <b>Android</b>, with PhoneBridge installed and signed in. Most phones need a USB-C to USB-C cable, or an OTG adapter.</p>
+<section id="cable">
+  <h2>Way 2: USB cable<small>Android 11 or newer. Your other phone must be Android, with PhoneBridge signed in.</small></h2>
   <ol class="steps">
-    <li class="step glass">
-      <div class="txt">
-        <h3>Turn on USB debugging on the donor</h3>
-        <p>In <b>Developer options</b>, turn on <span class="ui">USB debugging</span> and tap <span class="ui">OK</span>.</p>
-        <p>On Xiaomi, Redmi and POCO also turn on <span class="ui">USB debugging (Security settings)</span>. See the brand fixes below.</p>
+    <li class="step"><div class="row2">
+      <div>
+        <h3>Turn on USB debugging</h3>
+        <p>On the donor, in <b>Developer options</b>, switch on <b>USB debugging</b>.</p>
       </div>
-      <figure class="shot" aria-label="Drawing: Developer options with USB debugging highlighted">
+      <figure class="shot" aria-label="Drawing: Developer options, USB debugging switched on">
         <div class="phone">
           <div class="sb"><span>9:41</span><i></i><span>100%</span></div>
-          <div class="back">←</div><div class="ttl">Developer options</div>
-          <div class="small">DEBUGGING</div>
+          <div class="ttl">Developer options</div>
+          <div class="lbl">DEBUGGING</div>
           <div class="grp">
-            <div class="row hi"><span class="l">USB debugging<span class="s">Debug mode when USB is connected</span></span><span class="sw on"></span></div>
-            <div class="row"><span class="l">Revoke USB debugging authorisations</span></div>
-            <div class="row"><span class="l">Select debug app</span></div>
+            <div class="r hi"><span class="l">USB debugging</span><span class="sw on"></span></div>
+            <div class="r"><span class="l">Wireless debugging</span><span class="sw"></span></div>
           </div>
         </div>
-        <figcaption>Switch on "USB debugging"</figcaption>
       </figure>
-    </li>
-    <li class="step glass">
-      <div class="txt">
-        <h3>Plug in and tap Allow</h3>
-        <ol>
-          <li>Open PhoneBridge on your other phone.</li>
-          <li>Connect the two phones with the cable.</li>
-          <li>The donor asks <b>Allow USB debugging?</b> Tick <span class="ui">Always allow from this computer</span>, then tap <span class="ui">Allow</span>.</li>
-        </ol>
-        <p>Your other phone does the rest, and the donor's PhoneBridge shell step turns to ✓. You can unplug.</p>
-        <div class="tip"><b>After each restart</b> of the donor, plug the phones together again. No more questions are asked.</div>
+    </div></li>
+    <li class="step"><div>
+      <h3>Connect the two phones</h3>
+      <p>Open PhoneBridge on your other phone. Then connect the phones with a USB cable (USB-C to USB-C, or with an OTG adapter).</p>
+    </div></li>
+    <li class="step"><div class="row2">
+      <div>
+        <h3>Tap Allow on the donor</h3>
+        <p>Tick <b>Always allow from this computer</b>, then tap <b>Allow</b>. The setup finishes by itself, then you can unplug.</p>
       </div>
-      <figure class="shot" aria-label="Drawing: the Allow USB debugging prompt">
+      <figure class="shot" aria-label="Drawing: Allow USB debugging prompt">
         <div class="phone">
           <div class="sb"><span>9:41</span><i></i><span>100%</span></div>
           <div class="dim"></div>
-          <div class="dlg">
-            <h4>Allow USB debugging?</h4>
-            <p>The computer's RSA key fingerprint is:<br>3B:9C:41:…:E2</p>
-            <div class="cb hi" style="padding:4px"><i></i>Always allow from this computer</div>
-            <div class="acts"><span>Cancel</span><span class="pri">Allow</span></div>
-          </div>
-          <div class="cable"></div>
+          <div class="dlg"><h4>Allow USB debugging?</h4><p>RSA key fingerprint: 3B:9C:…:E2</p><div class="cb hi"><i></i>Always allow from this computer</div><div class="acts"><span>Cancel</span><span class="pri">Allow</span></div></div>
+          <div class="plug"></div>
         </div>
-        <figcaption>Tick the box, then Allow</figcaption>
       </figure>
-    </li>
+    </div></li>
   </ol>
-</div></section>
+  <p class="after">After the donor restarts, connect the cable again.</p>
+</section>
 
-<section id="brands"><div class="wrap">
-  <h2>Brand fixes</h2>
-  <p class="sub">Some brands add an extra switch. If yours is listed, set it before you start.</p>
-  <div class="fixes">
-    <div class="fix glass"><h3>Xiaomi, Redmi, POCO</h3><p>In Developer options, turn on <b>USB debugging (Security settings)</b>. It may ask you to sign in to a Mi account and have a SIM inserted. It can switch itself off after a system update; turn it on again if PhoneBridge loses permissions.</p></div>
-    <div class="fix glass"><h3>OPPO, Realme, OnePlus</h3><p>In Developer options, scroll to the bottom and turn on <b>Disable permission monitoring</b>. Without it, the phone takes back what the shell grants.</p></div>
-    <div class="fix glass"><h3>Samsung (One UI 6 and newer)</h3><p>For way C only: <b>Settings → Security and privacy → Auto Blocker</b>, turn it off. It blocks commands over a USB cable. You can turn it back on afterwards.</p></div>
-  </div>
-</div></section>
+<section id="root">
+  <h2>Way 3: Root<small>Android 7 or newer, rooted with Magisk. No Developer options needed.</small></h2>
+  <ol class="steps">
+    <li class="step"><div class="row2">
+      <div>
+        <h3>Tap Start with root</h3>
+        <p>In PhoneBridge, tap <b>Start with root</b>.</p>
+      </div>
+      <figure class="shot" aria-label="Drawing: PhoneBridge, Start with root button marked">
+        <div class="phone">
+          <div class="sb"><span>9:41</span><i></i><span>100%</span></div>
+          <div class="pb">PhoneBridge shell</div>
+          <div class="big hi">Start with root</div>
+        </div>
+      </figure>
+    </div></li>
+    <li class="step"><div class="row2">
+      <div>
+        <h3>Allow root</h3>
+        <p>When Magisk asks, tap <b>Grant</b>.</p>
+      </div>
+      <figure class="shot" aria-label="Drawing: root permission request">
+        <div class="phone">
+          <div class="sb"><span>9:41</span><i></i><span>100%</span></div>
+          <div class="pb">PhoneBridge shell</div>
+          <div class="big">Start with root</div>
+          <div class="dim"></div>
+          <div class="dlg"><h4>Superuser request</h4><p>PhoneBridge wants root access.</p><div class="acts"><span>Deny</span><span class="pri">Grant</span></div></div>
+        </div>
+      </figure>
+    </div></li>
+  </ol>
+  <p class="after">After a restart, it starts again by itself.</p>
+</section>
 
-<section id="trouble"><div class="wrap">
-  <h2>Something not working?</h2>
-  <div class="faq">
-    <details><summary>The pairing code doesn't work</summary><div>
-      <p>The code box closed before you sent the code. Open <b>Pair device with pairing code</b> again and use the new code. Only swipe down from the top; don't press Home or switch apps.</p>
-      <p>If PhoneBridge says "Pairing dialog not found", the box was closed. Same fix.</p>
-    </div></details>
-    <details><summary>Wireless debugging turns itself off</summary><div>
-      <p>It only works on Wi-Fi. Connect the donor to Wi-Fi, or turn on the hotspot on your other phone and connect the donor to it. Then switch wireless debugging on again.</p>
-    </div></details>
-    <details><summary>I don't see the notification</summary><div>
-      <p>Allow notifications for PhoneBridge: <b>Settings → Apps → PhoneBridge → Notifications</b>. Then tap Start again.</p>
-    </div></details>
-    <details><summary>"This phone needs pairing again"</summary><div>
-      <p>The donor forgot PhoneBridge, which can happen after a restart or update. Repeat way A from step 3, or use the cable (way C).</p>
-    </div></details>
-    <details><summary>Nothing happens when I plug in the cable</summary><div>
-      <p>Check that USB debugging is on, the screen is unlocked, and PhoneBridge is open on your other phone. Try another cable: some only charge. On Samsung, turn off Auto Blocker.</p>
-    </div></details>
-    <details><summary>It worked, but after a restart calls have no sound</summary><div>
-      <p>The shell didn't come back. Open PhoneBridge on the donor and tap <b>Start PhoneBridge shell</b> (way A or B), or plug the cable in again (way C).</p>
-    </div></details>
-    <details><summary>Is turning on debugging safe?</summary><div>
-      <p>Yes, for this use. Only devices you approve can connect: your own pairing code, or a cable you allow on screen. PhoneBridge uses it to give itself the permissions it needs on the donor, nothing else.</p>
-    </div></details>
-  </div>
-</div></section>
+<section id="help">
+  <h2>If something goes wrong</h2>
+  <details><summary>The pairing code doesn't work</summary><div>The code box closed. Open <b>Pair device with pairing code</b> again and use the new code. Only swipe down; don't switch apps.</div></details>
+  <details><summary>Wireless debugging turns off</summary><div>The donor isn't on Wi-Fi. Connect it to Wi-Fi or your other phone's hotspot, then turn it on again.</div></details>
+  <details><summary>No notification appears</summary><div>Allow notifications for PhoneBridge in <b>Settings → Apps → PhoneBridge</b>, then tap Start again.</div></details>
+  <details><summary>Nothing happens with the cable</summary><div>Unlock the donor, keep PhoneBridge open on the other phone, and try another cable (some only charge). On Samsung, turn off <b>Settings → Security and privacy → Auto Blocker</b>.</div></details>
+  <details><summary>Xiaomi, OPPO, Realme or OnePlus</summary><div>In Developer options, also turn on <b>USB debugging (Security settings)</b> on Xiaomi, or <b>Disable permission monitoring</b> on OPPO, Realme and OnePlus.</div></details>
+</section>
 
-<section id="last"><div class="wrap">
-  <h2>Last step: add the donor on your other phone</h2>
-  <p class="sub">With the shell running, open PhoneBridge on your other phone (Android or iPhone), go to the donors list and tap <b>Add a donor</b>. Both phones need to be on the same Wi-Fi, or your phone on the donor's hotspot.</p>
-  <div class="help glass">
-    <p>Still stuck? Send us a message with your phone's brand and Android version.</p>
-    <a class="btn" href="https://wa.me/923017898347" target="_blank" rel="noopener">Message us on WhatsApp</a>
-  </div>
-</div></section>
+<div class="end">
+  <h2>Last step</h2>
+  <p>On your other phone, open PhoneBridge and tap <b>Add a donor</b>. Both phones must be on the same Wi-Fi.</p>
+  <p>Still stuck? Message us with your phone model.</p>
+  <a class="btn" href="https://wa.me/923017898347" target="_blank" rel="noopener">WhatsApp support</a>
+</div>
 </main>
-
-<footer><div class="wrap">© 2026 PhoneBridge. Screens are drawings; your phone may look a little different.</div></footer>
+<footer><div class="wrap">Pictures are drawings. Your phone may look a little different.</div></footer>
 </body>
 </html>
